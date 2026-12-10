@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:schematic-loom:figure-ir:1.1",
+  "title": "schematic-loom Figure IR",
+  "description": "Structural schema for the Figure IR. It checks shape and vocabulary only; semantic rules (group members exist, locator present, source declared, undirected relation cannot be directional, no group cycle) are enforced by ir.validate() in Python. Both the top-level shorthand (nodes/edges/groups at the root) and the panels[] multi-panel form are accepted, matching ir._panels().",
+  "type": "object",
+  "properties": {
+    "case_id": {"type": "string", "description": "Copied verbatim into result.json."},
+    "title": {"type": "string"},
+    "ir_version": {"type": "string"},
+    "journal": {"type": "string", "description": "Optional preset name from rules/journals.json."},
+    "canvas": {"$ref": "#/$defs/canvas"},
+    "style": {"$ref": "#/$defs/style"},
+    "exports": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {"type": "string"},
+          {
+            "type": "object",
+            "properties": {
+              "format": {"type": "string"},
+              "dpi": {"type": "integer", "minimum": 1}
+            },
+            "required": ["format"],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "groups": {"type": "array", "items": {"$ref": "#/$defs/group"}},
+    "data": {"$ref": "#/$defs/data"},
+    "panels": {"type": "array", "items": {"$ref": "#/$defs/panel"}},
+    "legend": {"type": "object"},
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {"type": "string"},
+          "status": {"type": "string"},
+          "reason": {"type": "string"},
+          "source": {"type": "string"},
+          "locator": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "provenance": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "height_mm": {"type": "number", "exclusiveMinimum": 0},
+        "dpi": {"type": "integer", "minimum": 1},
+        "background": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "font_family": {"type": "string"},
+        "base_font_pt": {"type": "number", "minimum": 1},
+        "min_font_pt": {"type": "number", "minimum": 1},
+        "line_width_pt": {"type": "number", "minimum": 0},
+        "title_pt": {"type": "number", "minimum": 1},
+        "legend_pt": {"type": "number", "minimum": 1},
+        "band_pt": {"type": "number", "minimum": 1},
+        "color_space": {"type": "string", "enum": ["RGB", "CMYK", "GRAY", "L"]},
+        "palette": {"type": "string", "description": "Preset name from rules/palettes.json."}
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "path": {"type": "string"},
+        "note": {"type": "string"}
+      },
+      "required": ["id"],
+      "additionalProperties": true
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string"},
+        "label": {"type": "string"},
+        "role": {
+          "type": "string",
+          "enum": ["protein", "gene", "metabolite", "complex", "cell", "compartment", "process", "other"]
+        },
+        "shape": {"type": "string"},
+        "source": {"type": "string"},
+        "locator": {"type": "string", "description": "Line/row reference into the declared source; required by ir.validate()."},
+        "value": {"type": ["number", "null"]},
+        "unit": {"type": "string"}
+      },
+      "required": ["id"],
+      "additionalProperties": true
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string"},
+        "key": {"type": "string"},
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "rel": {
+          "type": "string",
+          "enum": ["activates", "inhibits", "transports", "converts", "regulates", "binds", "causes", "precedes", "contains", "part_of", "associates"]
+        },
+        "direction": {"type": "string", "enum": ["forward", "reverse", "bidirectional", "none"]},
+        "evidence": {"type": "string", "enum": ["established", "proposed", "conflicting"]},
+        "source": {"type": "string"},
+        "locator": {"type": "string"},
+        "label": {"type": ["string", "null"]},
+        "cue": {"type": "string"}
+      },
+      "required": ["from", "to", "rel"],
+      "additionalProperties": true
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string"},
+        "label": {"type": "string"},
+        "parent": {"type": ["string", "null"]},
+        "members": {"type": "array", "items": {"type": "string"}},
+        "locator": {"type": "string"}
+      },
+      "required": ["id", "members"],
+      "additionalProperties": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "csv": {"type": "string"},
+        "x": {"type": "string"},
+        "chart": {"type": "string", "enum": ["bar", "line"]},
+        "categories": {"type": "array", "items": {"type": "string"}},
+        "ylim": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "locator_template": {"type": "string"},
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string"},
+              "column": {"type": "string"},
+              "error_column": {"type": "string"},
+              "color": {"type": "string"}
+            },
+            "required": ["column"],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": ["csv"],
+      "additionalProperties": true
+    },
+    "panel": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string"},
+        "label": {"type": "string"},
+        "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+        "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+        "groups": {"type": "array", "items": {"$ref": "#/$defs/group"}},
+        "data": {"$ref": "#/$defs/data"},
+        "legend": {"type": "object"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

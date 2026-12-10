@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "description": "Reusable export presets. Select with the top-level journal key in the Figure IR, e.g. \"journal\": \"single_column\". Only fields the IR did not state explicitly are filled, so a case contract always wins. THESE ARE GENERAL ENGINEERING REFERENCE VALUES, NOT ANY PUBLISHER'S OFFICIAL SPECIFICATION: always check the target journal's current artwork guidelines before submitting.",
+  "presets_are_official": false,
+  "journals": {
+    "single_column": {
+      "description": "One-column figure, roughly 89 mm wide at 300 dpi. A common reference value for a manuscript page; verify against the actual guide.",
+      "canvas": {"width_mm": 89, "height_mm": 60, "dpi": 300},
+      "style": {"font_family": "DejaVu Sans", "base_font_pt": 7.0, "min_font_pt": 5.0, "line_width_pt": 0.5},
+      "exports": [{"format": "svg"}, {"format": "png", "dpi": 300}, {"format": "pdf"}]
+    },
+    "double_column": {
+      "description": "Full-width two-column figure, roughly 180 mm wide at 300 dpi. The package default.",
+      "canvas": {"width_mm": 180, "height_mm": 110, "dpi": 300},
+      "style": {"font_family": "DejaVu Sans", "base_font_pt": 8.0, "min_font_pt": 5.0, "line_width_pt": 0.6},
+      "exports": [{"format": "svg"}, {"format": "png", "dpi": 300}, {"format": "pdf"}]
+    },
+    "slide": {
+      "description": "16:9 slide-oriented canvas with larger type, for talks rather than print.",
+      "canvas": {"width_mm": 254, "height_mm": 143, "dpi": 150},
+      "style": {"font_family": "DejaVu Sans", "base_font_pt": 12.0, "min_font_pt": 8.0, "line_width_pt": 0.9},
+      "exports": [{"format": "svg"}, {"format": "png", "dpi": 150}]
+    },
+    "poster": {
+      "description": "A3-sized poster panel with display-scale type.",
+      "canvas": {"width_mm": 420, "height_mm": 297, "dpi": 150},
+      "style": {"font_family": "DejaVu Sans", "base_font_pt": 16.0, "min_font_pt": 10.0, "line_width_pt": 1.2},
+      "exports": [{"format": "svg"}, {"format": "png", "dpi": 150}, {"format": "pdf"}]
+    }
+  },
+  "notes": [
+    "Font availability is checked at export time; DejaVu Sans ships with Matplotlib. If you set a different font_family, install that font in the evaluation container or the raster text metrics will fall back.",
+    "PNG has no CMYK encoding. A CMYK request is honoured for the PDF/vector intent but the PNG stays RGB, and export_report.json records that explicitly rather than pretending otherwise.",
+    "EPS, TIFF and JPG have no writer in this skill; requesting them produces a fail entry in export_report.json, never a substituted file."
+  ]
+}

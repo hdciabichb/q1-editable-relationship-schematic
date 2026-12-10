@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "description": "Named colour presets. Select with style.palette in the Figure IR, e.g. \"style\": {\"palette\": \"print\"}. ir.apply_preset() resets the vocabulary from relations.json on every build and then applies these overrides, so presets never leak between runs. These are engineering presets, not any publisher's official specification.",
+  "default": "colorblind_safe",
+  "palettes": {
+    "colorblind_safe": {
+      "description": "Okabe-Ito qualitative set, safe for the common colour-vision deficiencies. This is the built-in default.",
+      "relations": {
+        "activates": "#0072B2", "inhibits": "#D55E00", "transports": "#56B4E9",
+        "converts": "#CC79A7", "regulates": "#555555", "binds": "#009E73",
+        "causes": "#333333", "precedes": "#E69F00", "contains": "#BBBBBB",
+        "part_of": "#BBBBBB", "associates": "#999999"
+      },
+      "roles": {
+        "protein": {"fill": "#E8F1F8", "stroke": "#0072B2"},
+        "gene": {"fill": "#FDF1E1", "stroke": "#E69F00"},
+        "metabolite": {"fill": "#E7F4EC", "stroke": "#009E73"},
+        "complex": {"fill": "#F5EAF5", "stroke": "#CC79A7"},
+        "cell": {"fill": "#FFFFFF", "stroke": "#555555"},
+        "compartment": {"fill": "#FFFFFF", "stroke": "#BBBBBB"},
+        "process": {"fill": "#F1F1F1", "stroke": "#666666"},
+        "other": {"fill": "#EEEEEE", "stroke": "#777777"}
+      }
+    },
+    "print": {
+      "description": "Greyscale-first preset for black-and-white printing. Relation types remain distinguishable by marker shape and evidence line style rather than by hue alone.",
+      "relations": {
+        "activates": "#1A1A1A", "inhibits": "#4D4D4D", "transports": "#666666",
+        "converts": "#2B2B2B", "regulates": "#595959", "binds": "#3D3D3D",
+        "causes": "#000000", "precedes": "#737373", "contains": "#B0B0B0",
+        "part_of": "#B0B0B0", "associates": "#999999"
+      },
+      "roles": {
+        "protein": {"fill": "#FFFFFF", "stroke": "#1A1A1A"},
+        "gene": {"fill": "#F2F2F2", "stroke": "#333333"},
+        "metabolite": {"fill": "#FFFFFF", "stroke": "#4D4D4D"},
+        "complex": {"fill": "#E8E8E8", "stroke": "#2B2B2B"},
+        "cell": {"fill": "#FFFFFF", "stroke": "#595959"},
+        "compartment": {"fill": "#FFFFFF", "stroke": "#B0B0B0"},
+        "process": {"fill": "#F7F7F7", "stroke": "#666666"},
+        "other": {"fill": "#FFFFFF", "stroke": "#777777"}
+      }
+    },
+    "high_contrast": {
+      "description": "Saturated dark strokes for projection and low-quality displays. Node fills stay light so text remains readable.",
+      "relations": {
+        "activates": "#004A93", "inhibits": "#A32C00", "transports": "#006B8F",
+        "converts": "#8B1A64", "regulates": "#222222", "binds": "#006B3C",
+        "causes": "#000000", "precedes": "#8A5A00", "contains": "#767676",
+        "part_of": "#767676", "associates": "#5C5C5C"
+      },
+      "roles": {
+        "protein": {"fill": "#DCE9F7", "stroke": "#004A93"},
+        "gene": {"fill": "#FBE7C7", "stroke": "#8A5A00"},
+        "metabolite": {"fill": "#D6EFE0", "stroke": "#006B3C"},
+        "complex": {"fill": "#F0DAEA", "stroke": "#8B1A64"},
+        "cell": {"fill": "#FFFFFF", "stroke": "#222222"},
+        "compartment": {"fill": "#FFFFFF", "stroke": "#767676"},
+        "process": {"fill": "#EAEAEA", "stroke": "#444444"},
+        "other": {"fill": "#F0F0F0", "stroke": "#555555"}
+      }
+    }
+  }
+}

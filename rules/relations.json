@@ -1,0 +1,43 @@
+{
+  "version": "1.1",
+  "description": "Editable vocabulary for schematic-loom. ir.py loads this file at import time and before every build; the dictionaries in ir.py are only an in-code fallback. Edit colours or markers here to change the legend without touching Python. Every relation colour is from the Okabe-Ito colourblind-safe set.",
+  "relations": {
+    "activates": {"directed": true, "marker": "arrow", "color": "#0072B2"},
+    "inhibits": {"directed": true, "marker": "bar", "color": "#D55E00"},
+    "transports": {"directed": true, "marker": "open_arrow", "color": "#56B4E9"},
+    "converts": {"directed": true, "marker": "arrow", "color": "#CC79A7"},
+    "regulates": {"directed": true, "marker": "open_arrow", "color": "#555555"},
+    "binds": {"directed": true, "marker": "dot", "color": "#009E73"},
+    "causes": {"directed": true, "marker": "arrow", "color": "#333333"},
+    "precedes": {"directed": true, "marker": "open_arrow", "color": "#E69F00"},
+    "contains": {"directed": false, "marker": "none", "color": "#BBBBBB"},
+    "part_of": {"directed": false, "marker": "none", "color": "#BBBBBB"},
+    "associates": {"directed": false, "marker": "none", "color": "#999999"}
+  },
+  "roles": {
+    "protein": {"fill": "#E8F1F8", "stroke": "#0072B2"},
+    "gene": {"fill": "#FDF1E1", "stroke": "#E69F00"},
+    "metabolite": {"fill": "#E7F4EC", "stroke": "#009E73"},
+    "complex": {"fill": "#F5EAF5", "stroke": "#CC79A7"},
+    "cell": {"fill": "#FFFFFF", "stroke": "#555555"},
+    "compartment": {"fill": "#FFFFFF", "stroke": "#BBBBBB"},
+    "process": {"fill": "#F1F1F1", "stroke": "#666666"},
+    "other": {"fill": "#EEEEEE", "stroke": "#777777"}
+  },
+  "directions": ["forward", "reverse", "bidirectional", "none"],
+  "evidence": ["established", "proposed", "conflicting"],
+  "status_vocab": ["success", "partial", "failed", "not_attempted"],
+  "unsupported_exports": ["eps", "tiff", "jpg", "jpeg"],
+  "marker_meanings": {
+    "arrow": "filled triangular head at the semantic target: activation / conversion / causation",
+    "open_arrow": "open head: transport, regulation, temporal order",
+    "bar": "perpendicular flat bar: inhibition",
+    "dot": "small filled circle: binding / physical contact",
+    "none": "no terminator; used only for undirected relations"
+  },
+  "evidence_meanings": {
+    "established": "solid line",
+    "proposed": "long dashes",
+    "conflicting": "short dots"
+  }
+}

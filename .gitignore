@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# local build output
+out/
+out_*/
+run_*/
+work/
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini

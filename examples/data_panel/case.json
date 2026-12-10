@@ -1,0 +1,12 @@
+{
+  "_notice": "SYNTHETIC INTERFACE EXAMPLE written for this package. The numbers are invented to demonstrate the data panel; they are not experimental data and not a formal case.",
+  "case_id": "example-synthetic-data-panel",
+  "task": "Plot the expression values in data.csv as grouped bars with SD error bars, keeping every bar traceable to its cell.",
+  "output_contract": {
+    "editable_source": "layered SVG chart with live text",
+    "png_preview": "300 dpi PNG",
+    "pdf_export": "vector PDF",
+    "result_json": "structured result with the cell-level data map"
+  },
+  "materials": ["data.csv"]
+}

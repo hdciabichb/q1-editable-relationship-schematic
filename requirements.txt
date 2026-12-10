@@ -1,0 +1,9 @@
+# schematic-loom runtime dependencies (pure text Skill resources; install in the evaluation container)
+# Python 3.9+ is required. All other logic uses only the standard library.
+matplotlib>=3.5
+numpy>=1.21
+Pillow>=9.0
+
+# Optional: structural pre-validation against schema/figure_ir.schema.json.
+# The semantic validator ir.validate() does not need it.
+# jsonschema>=4.0

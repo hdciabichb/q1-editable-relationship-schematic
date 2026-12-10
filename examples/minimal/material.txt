@@ -1,0 +1,8 @@
+Synthetic interface example -- written for this package, not a formal challenge case.
+L2 The plasma membrane hosts the receptor EGFR.
+L3 EGFR activates RAS at the membrane.
+L4 RAS activates RAF in the cytoplasm.
+L5 RAF phosphorylates MEK, and MEK phosphorylates ERK.
+L6 ERK translocates into the nucleus and activates ELK1.
+L7 DUSP6 is a cytoplasmic phosphatase that inhibits ERK as negative feedback.
+L8 A feedback from ELK1 to EGFR has been proposed but remains contested.

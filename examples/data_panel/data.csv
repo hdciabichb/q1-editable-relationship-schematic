@@ -1,0 +1,4 @@
+﻿day,control,control_sd,treatment,treatment_sd,n
+Day3,1.00,0.12,1.80,0.20,6
+Day7,1.10,0.15,3.20,0.34,6
+Day14,0.92,0.08,4.50,0.40,6

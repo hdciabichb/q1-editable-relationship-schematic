@@ -1,0 +1,45 @@
+{
+  "ir_version": "1.1",
+  "case_id": "example-synthetic-mapk",
+  "title": "Receptor-to-transcription signalling (synthetic example)",
+  "canvas": {"width_mm": 180, "height_mm": 110, "dpi": 300},
+  "style": {
+    "font_family": "DejaVu Sans",
+    "base_font_pt": 8.0,
+    "min_font_pt": 5.0,
+    "line_width_pt": 0.6,
+    "color_space": "RGB"
+  },
+  "exports": [{"format": "svg"}, {"format": "png", "dpi": 300}, {"format": "pdf"}],
+  "sources": [
+    {"id": "mat", "kind": "text", "path": "material.txt", "note": "synthetic example text; L<n> refers to line n"}
+  ],
+  "groups": [
+    {"id": "mem", "label": "Plasma membrane", "parent": null, "members": ["EGFR"]},
+    {"id": "cyto", "label": "Cytoplasm", "parent": null, "members": ["RAS", "RAF", "MEK", "ERK", "DUSP6"]},
+    {"id": "nuc", "label": "Nucleus", "parent": null, "members": ["ELK1"]}
+  ],
+  "nodes": [
+    {"id": "EGFR", "label": "EGFR", "role": "protein", "source": "mat", "locator": "L2"},
+    {"id": "RAS", "label": "RAS", "role": "protein", "source": "mat", "locator": "L3"},
+    {"id": "RAF", "label": "RAF", "role": "protein", "source": "mat", "locator": "L4"},
+    {"id": "MEK", "label": "MEK", "role": "protein", "source": "mat", "locator": "L5"},
+    {"id": "ERK", "label": "ERK", "role": "protein", "source": "mat", "locator": "L5"},
+    {"id": "ELK1", "label": "ELK1", "role": "gene", "source": "mat", "locator": "L6"},
+    {"id": "DUSP6", "label": "DUSP6", "role": "protein", "source": "mat", "locator": "L7"}
+  ],
+  "edges": [
+    {"id": "e1", "from": "EGFR", "to": "RAS", "rel": "activates", "direction": "forward", "source": "mat", "locator": "L3"},
+    {"id": "e2", "from": "RAS", "to": "RAF", "rel": "activates", "direction": "forward", "source": "mat", "locator": "L4"},
+    {"id": "e3", "from": "RAF", "to": "MEK", "rel": "converts", "direction": "forward", "label": "phosphorylation", "source": "mat", "locator": "L5"},
+    {"id": "e4", "from": "MEK", "to": "ERK", "rel": "converts", "direction": "forward", "source": "mat", "locator": "L5"},
+    {"id": "e5", "from": "ERK", "to": "ELK1", "rel": "activates", "direction": "forward", "source": "mat", "locator": "L6"},
+    {"id": "e6", "from": "ERK", "to": "ELK1", "rel": "transports", "direction": "forward", "label": "nuclear import", "source": "mat", "locator": "L6"},
+    {"id": "e7", "from": "DUSP6", "to": "ERK", "rel": "inhibits", "direction": "forward", "label": "negative feedback", "source": "mat", "locator": "L7"},
+    {"id": "e8", "from": "ELK1", "to": "EGFR", "rel": "regulates", "direction": "forward", "label": "proposed feedback", "evidence": "proposed", "source": "mat", "locator": "L8"}
+  ],
+  "uncertainty": [
+    {"item": "ELK1 -> EGFR feedback", "status": "proposed", "reason": "material.txt L8 states it is contested"}
+  ],
+  "provenance": {"changes": [{"action": "initial", "detail": "IR written from material.txt by hand for the interface example"}]}
+}

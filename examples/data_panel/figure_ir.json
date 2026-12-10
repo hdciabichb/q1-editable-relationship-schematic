@@ -1,0 +1,44 @@
+{
+  "ir_version": "1.1",
+  "case_id": "example-synthetic-data-panel",
+  "title": "Expression by day and group (synthetic example)",
+  "canvas": {"width_mm": 120, "height_mm": 90, "dpi": 300},
+  "style": {
+    "font_family": "DejaVu Sans",
+    "base_font_pt": 8.0,
+    "min_font_pt": 5.0,
+    "line_width_pt": 0.6,
+    "color_space": "RGB",
+    "legend_pt": 7.0
+  },
+  "exports": [{"format": "svg"}, {"format": "png", "dpi": 300}, {"format": "pdf"}],
+  "sources": [
+    {"id": "tbl", "kind": "table", "path": "data.csv", "note": "synthetic values; row numbers are spreadsheet rows"}
+  ],
+  "panels": [
+    {
+      "id": "p1",
+      "label": "",
+      "nodes": [],
+      "edges": [],
+      "groups": [],
+      "data": {
+        "csv": "data.csv",
+        "source": "tbl",
+        "x": "day",
+        "x_label": "Time after treatment",
+        "y_label": "Relative expression",
+        "y_unit": "fold change",
+        "chart": "bar",
+        "categories": ["Day3", "Day7", "Day14"],
+        "series": [
+          {"name": "Control", "column": "control", "error_column": "control_sd"},
+          {"name": "Treatment", "column": "treatment", "error_column": "treatment_sd"}
+        ],
+        "locator_template": "data.csv r{row} c:{column}"
+      }
+    }
+  ],
+  "uncertainty": [],
+  "provenance": {"changes": [{"action": "initial", "detail": "data panel wired to data.csv columns"}]}
+}

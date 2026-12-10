@@ -1,0 +1,12 @@
+{
+  "_notice": "SYNTHETIC INTERFACE EXAMPLE written for this package. It is not a formal challenge case, not a pre-written answer, and its numbers are invented for illustration.",
+  "case_id": "example-synthetic-mapk",
+  "task": "Draw the receptor-to-transcription pathway described in material.txt as an editable schematic with compartments, typed relations and a legend; export SVG + 300 dpi PNG + vector PDF.",
+  "output_contract": {
+    "editable_source": "one layered SVG whose text stays editable",
+    "png_preview": "300 dpi PNG at the requested physical size",
+    "pdf_export": "vector PDF with selectable text",
+    "result_json": "structured result: case_id, status, sources, element map"
+  },
+  "materials": ["material.txt"]
+}
